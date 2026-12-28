@@ -1,6 +1,3 @@
-// Name: Ayizanga Maureen Anuwe
-// Student ID: 22466726
-// Question 1: Encapsulation (Student Academic Record)
 <?php
 declare(strict_types=1);
 

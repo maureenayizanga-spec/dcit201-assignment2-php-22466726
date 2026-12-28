@@ -2,7 +2,7 @@
 declare(strict_types=1);
 // Name: Ayizanga Maureen Anuwe
 // Student ID: 22466726
-// Question 2: Inheritance 
+// Question 2: Inheritance (Campus Shop Products)
 
 require_once __DIR__ . '/Product.php';
 
