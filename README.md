@@ -44,6 +44,80 @@ answer
 
 QUESTION 2
 
+how to run
+```
+php q2-inheritance/index.php
+```
+
+output
+```
+Jasmine Rice 5kg (FD-001) - GHS 120.00, expires 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00, expires 2026-11-15
+Electric Kettle (EL-001) - GHS 180.00, warranty 12 months
+Tecno Spark (PH-001) - GHS 1,500.00, warranty 24 months, 128GB storage
+FD-001 expired? No
+FD-002 expired? Yes
+After 10% discount: Tecno Spark (PH-001) - GHS 1,350.00, warranty 24 months, 128GB storage
+SmartPhone instanceof Product? Yes
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+error
+```
+PHP Fatal error:  Cannot override final method Product::getSku() in Product.php on line 47
+```
+
+
+answer
+```
+getSku() is declared final in Product, so no subclass is allowed to override it. PHP stops with a fatal error.
+```
+
+```
+SmartPhone can use $this->name because name is protected, so child and grandchild classes can access it. It cannot use $this->sku because sku is private, so only code inside Product can access it. Subclasses read it through getSku().
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
