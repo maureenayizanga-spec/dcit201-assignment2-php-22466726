@@ -99,14 +99,44 @@ To support a gift voucher, I would add a new class, such as GiftVoucher, that im
 
 QUESTION4 
 
+output
+```
+ID,Name,Score
+10000001,Ama Mensah,85
+10000002,Kofi Boateng,72
+10000003,Efua Owusu,64
+Records: 3. Generated on 2026-12-28
+
+Saved to output/lab_scores.csv
+
+# Lab Scores
+
+| ID | Name | Score |
+| --- | --- | --- |
+| 10000001 | Ama Mensah | 85 |
+| 10000002 | Kofi Boateng | 72 |
+| 10000003 | Efua Owusu | 64 |
+
+Records: 3. Generated on 2026-12-28
+
+Saved to output/lab_scores.md
+
+Cannot instantiate abstract class ReportExporter
+```
+
+answer
+```
+export() is final because every report must follow the same steps (header, rows, footer), so subclasses must not change that order. formatHeader() and formatRow() are abstract because each format writes them differently, so every subclass must provide its own version.
+
+The interface Exportable is a contract: it says what an exporter can do, so saveReport() accepts any exporter.
+The abstract class ReportExporter holds the shared data and steps, and leaves the formatting to subclasses. It cannot be instantiated.
+The trait Timestampable is reusable code (stamp()) that any class can include without inheriting from another class.
+```
 
 
 
 
-
-
-
-
+i used ai to troubleshoot and learn things i havent seen before
 
 
 
