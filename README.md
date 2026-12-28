@@ -78,10 +78,26 @@ SmartPhone can use $this->name because name is protected, so child and grandchil
 ```
 
 
+QUESTION3
+
+output
+```
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Rejected: Phone number must be 10 digits starting with 0.
+```
+ answer
+ ```
+ checkout() accepts any object that implements PaymentMethod and calls getName() and getFee() on it. Each class has its own version of these methods, so PHP runs the version belonging to the object passed in. The code in checkout() never changes, but the result does.
+
+To support a gift voucher, I would add a new class, such as GiftVoucher, that implements PaymentMethod with its own getName() and getFee(), then create an object of it where it is needed. I would not need to change checkout(), the interface or the other payment classes.
+ ```
 
 
-
-
+QUESTION4 
 
 
 
